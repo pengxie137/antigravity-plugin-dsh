@@ -1,0 +1,21 @@
+{
+  "name": "dsh",
+  "displayName": "DSH (DeepSeek Harness)",
+  "description": "Bridge Google Antigravity to a local DeepSeek Harness (DSH) installation: read/write Omni Memory & documents, load DSH rules & skills, directly execute DSH Cordis plugins & MCP tools, inspect sessions, and delegate tasks to the DSH agent.",
+  "version": "0.2.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "pengxie137",
+    "url": "https://github.com/pengxie137"
+  },
+  "homepage": "https://github.com/pengxie137/antigravity-plugin-dsh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pengxie137/antigravity-plugin-dsh"
+  },
+  "suggestedPrompts": [
+    "检查本地 DSH 环境状态、工作区列表和记忆库统计",
+    "列出 DSH 中所有可直接调用的插件工具与技能目录",
+    "搜索最近的 DSH 历史会话并读取上下文背景"
+  ]
+}

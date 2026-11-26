@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="28" x2="228" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="64" y1="60" x2="196" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <!-- ~11% outer transparent margin (28px on 256px) for clean rendering on dark and light surfaces -->
+  <rect x="28" y="28" width="200" height="200" rx="46" fill="url(#bg)"/>
+  <rect x="31" y="31" width="194" height="194" rx="43" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="3"/>
+  <!-- Stylized bridge + terminal prompt motif connecting Antigravity <-> DSH -->
+  <path d="M72 104L104 128L72 152" stroke="url(#glow)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M184 104L152 128L184 152" stroke="url(#glow)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112" y1="128" x2="144" y2="128" stroke="#E0F2FE" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="128" cy="84" r="10" fill="#E0F2FE"/>
+  <circle cx="128" cy="172" r="10" fill="#67E8F9"/>
+  <path d="M96 84H160M96 172H160" stroke="#BAE6FD" stroke-opacity="0.65" stroke-width="6" stroke-linecap="round"/>
+</svg>

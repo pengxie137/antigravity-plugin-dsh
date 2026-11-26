@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dsh-bridge": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/server/dsh-bridge.mjs",
+        "--plugin-data=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}
