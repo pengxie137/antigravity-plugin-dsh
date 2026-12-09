@@ -8,3 +8,6 @@ dsh.local.json
 .env.*
 coverage/
 tmp/
+
+# 测试残留（probe 产物，含目录名会被 privacy-audit 误报）
+.tmp/
