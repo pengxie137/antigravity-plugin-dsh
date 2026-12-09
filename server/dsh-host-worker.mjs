@@ -117,7 +117,32 @@ async function handleMessage(msg) {
       const timer = setTimeout(() => ac.abort(new Error(`tool timeout after ${timeoutMs}ms`)), timeoutMs);
       const callId = `agy-${Date.now().toString(36)}`;
       const deferred = [];
-      const fakeSession = { id: msg.session_id || 'session-antigravity-bridge', header: { cwd } };
+      const sessionId = msg.session_id || 'session-antigravity-bridge';
+      const fakeSession = {
+        id: sessionId,
+        header: { id: sessionId, version: 4, cwd, createdAt: Date.now() },
+        seq: 0,
+        inheritedEventCount: 0,
+        firstLiveSeq: 0,
+        firstLifecycleSeq: 0,
+        surface: { nodes: [], contentGeneration: 0, has: () => false },
+        eventAt: () => undefined,
+        snapshotEvents: () => [],
+        ownEvents: () => [],
+        isOwnSeq: () => false,
+        requestHeader: () => undefined,
+        requestContext: () => undefined,
+        toolHistory: () => ({}),
+        deriveMessages: () => [],
+        deriveEventMessage: () => null,
+        append: () => undefined,
+      };
+      const fakeAgent = {
+        id: fakeSession.id,
+        session: fakeSession,
+        ctx,
+        inject() {},
+      };
       const exec = {
         callId,
         rootCallId: callId,
@@ -125,7 +150,7 @@ async function handleMessage(msg) {
         args: msg.args ?? {},
         signal: ac.signal,
         session: fakeSession,
-        agent: { id: fakeSession.id, session: fakeSession },
+        agent: fakeAgent,
         deferContext(c) {
           deferred.push(c);
         },

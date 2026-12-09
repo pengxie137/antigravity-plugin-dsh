@@ -43,7 +43,8 @@ function scanContent(label, text, findings) {
 
 function walkWorkingTree(dir, out = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (ent.name === '.git' || ent.name === 'node_modules') continue;
+    // Skip VCS, dependencies, and throwaway scratch dirs that test runs create.
+    if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === '.tmp') continue;
     const full = path.join(dir, ent.name);
     if (ent.isDirectory()) walkWorkingTree(full, out);
     else out.push(full);
